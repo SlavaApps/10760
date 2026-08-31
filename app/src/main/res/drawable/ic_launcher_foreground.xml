@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- stem -->
+    <path android:fillColor="#2E7D4F" android:pathData="M54,80 L54,50 C54,50 50,42 54,34" android:strokeColor="#2E7D4F" android:strokeWidth="5" />
+    <!-- leaves -->
+    <path android:fillColor="#3FB77A" android:pathData="M54,62 C40,58 34,66 36,76 C48,78 56,70 54,62 Z" />
+    <path android:fillColor="#3FB77A" android:pathData="M54,68 C68,64 74,72 72,82 C60,84 52,76 54,68 Z" />
+    <!-- bloom petals -->
+    <path android:fillColor="#FF6FA5" android:pathData="M54,20 C60,20 64,26 60,32 C56,36 52,36 48,32 C44,26 48,20 54,20 Z" />
+    <path android:fillColor="#FF9ACB" android:pathData="M54,20 C60,16 68,20 68,28 C68,34 62,36 58,32 C56,28 56,24 54,20 Z" />
+    <path android:fillColor="#FFC15E" android:pathData="M54,20 C48,16 40,20 40,28 C40,34 46,36 50,32 C52,28 52,24 54,20 Z" />
+    <path android:fillColor="#FFE27A" android:pathData="M54,24 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+</vector>
