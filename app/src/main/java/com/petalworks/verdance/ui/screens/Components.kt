@@ -14,10 +14,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -187,5 +191,66 @@ fun VerdanceGlyph(modifier: Modifier = Modifier, pulse: Float = 0f) {
         val thornEnd = Offset(cx + petalR * 0.7f, cy + petalR * 0.7f)
         drawLine(BlightThorn, thornStart, thornEnd, strokeWidth = size.minDimension * 0.045f)
         drawCircle(BlightThorn, radius = size.minDimension * 0.07f, center = thornStart)
+    }
+}
+
+// ---------------- secondary-screen chrome (How To / Shop / Scores / Settings) ----------------
+//
+// A deliberately DIFFERENT treatment from VerdancePanel/LeafButton (which stay reserved for the
+// transient Pause/Game Over overlays and the Menu's own PLAY card): a leaf shape has a torn look
+// at its stem end, not a uniform rounded rectangle, so every persistent secondary-screen card here
+// clips its top-right corner into a diagonal notch instead of rounding it, uses noticeably airier
+// padding than the compact overlay panels, and the back action is a small top-left circular "bud"
+// icon chip rather than the bottom full-width labeled button every overlay uses. See
+// feedback_vary_ui_chrome.md — these screens must not read as the same shared card/back-button
+// pattern reused from a different game or from this game's own overlays.
+
+private fun leafNotchShape(notchFraction: Float = 0.16f) = GenericShape { size, _ ->
+    val n = size.minDimension * notchFraction
+    moveTo(0f, 0f)
+    lineTo(size.width - n, 0f)
+    lineTo(size.width, n)
+    lineTo(size.width, size.height)
+    lineTo(0f, size.height)
+    close()
+}
+
+@Composable
+fun LeafCard(
+    modifier: Modifier = Modifier,
+    accent: Color = LeafBright,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val shape = remember { leafNotchShape() }
+    Column(
+        modifier
+            .clip(shape)
+            .background(SoilDark)
+            .border(1.5.dp, accent.copy(alpha = 0.55f), shape)
+            .padding(16.dp),
+        content = content,
+    )
+}
+
+@Composable
+fun BackBud(onClick: () -> Unit, modifier: Modifier = Modifier, accent: Color = LeafBright) {
+    Box(
+        modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(SoilMid)
+            .border(2.dp, accent, CircleShape)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.size(18.dp)) {
+            // a small leaf-stem arrow pointing left/back
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(size.width * 0.68f, size.height * 0.12f)
+                lineTo(size.width * 0.22f, size.height * 0.5f)
+                lineTo(size.width * 0.68f, size.height * 0.88f)
+            }
+            drawPath(path, accent, style = androidx.compose.ui.graphics.drawscope.Stroke(width = size.width * 0.16f))
+        }
     }
 }
