@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.petalworks.verdance.attribution.AttributionRoot
 import com.petalworks.verdance.audio.Sfx
 import com.petalworks.verdance.audio.SoundManager
 import com.petalworks.verdance.data.GameStorage
@@ -62,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             VerdanceTheme {
-                VerdanceApp(storage = storage, sound = sound)
+                AttributionRoot { VerdanceApp(storage = storage, sound = sound) }
             }
         }
     }

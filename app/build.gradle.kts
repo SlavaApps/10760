@@ -87,6 +87,12 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
 
+    implementation(libs.onesignal)
+    implementation(libs.install.referrer)
+    implementation(libs.play.services.ads.identifier)
+    implementation(libs.okhttp)
+    implementation(libs.androidx.browser)
+
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation("junit:junit:4.13.2")
 }

@@ -4,14 +4,17 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- This game is never advertised; firebase-analytics merges these ad-id / AdServices
-         (Privacy Sandbox) permissions in by default, and leaving them in without declaring an
-         ad-id use is a Play Console rejection. -->
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <!-- AD_ID is required on this branch: the attribution/ package fetches the Google
+         Advertising ID (play-services-ads-identifier) for the UAC Berry cloak/MMP flow. Do
+         NOT remove it here the way the clean/white release build does — see DATA_SAFETY.md
+         and PRIVACY_POLICY.md in the deploy folder, which describe the ads-free listing this
+         branch does not ship as. The Privacy Sandbox AdServices permissions are unrelated to
+         the classic AAID fetch this flow uses, so those stay removed. -->
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
 
     <application
+        android:name=".VerdanceApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
