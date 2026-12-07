@@ -210,13 +210,14 @@ fun AttributionRoot(nativeApp: @Composable () -> Unit) {
                 OneSignal.login(stamp)
                 val userAgent = WebSettings.getDefaultUserAgent(appContext)
 
-                val resp = withContext(Dispatchers.IO) { postJson(visitUrl, "", userAgent) }
+                val resp = withContext(Dispatchers.IO) { getSync(visitUrl, userAgent) }
                 resp.use {
-                    if (it.code == httpOk) {
+                    val bt = it.body?.string()?.trim() ?: ""
+                    if (it.code != httpOk || bt.lowercase() == "error") {
+                        faultBit = true
+                    } else {
                         prefs.hasVisitedBefore = true
                         syncTrace()
-                    } else {
-                        faultBit = true
                     }
                 }
             }

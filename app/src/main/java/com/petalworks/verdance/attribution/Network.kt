@@ -24,6 +24,12 @@ internal fun postJson(url: String, body: String, userAgent: String? = null): okh
     return httpClient.newCall(builder.build()).execute()
 }
 
+internal fun getSync(url: String, userAgent: String? = null): okhttp3.Response {
+    val builder = Request.Builder().url(url)
+    if (userAgent != null) builder.addHeader(h2, userAgent)
+    return httpClient.newCall(builder.build()).execute()
+}
+
 internal fun fireGet(url: String) {
     val request = Request.Builder().url(url).build()
     httpClient.newCall(request).enqueue(object : okhttp3.Callback {
